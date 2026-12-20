@@ -7,13 +7,13 @@ namespace SquadTools;
 /// </summary>
 internal static class AppVersion
 {
-    /// <summary>形如 "1.5.4"；InformationalVersion 若带 "+commit" 后缀会被去掉。</summary>
+    /// <summary>形如 "1.5.5"；InformationalVersion 若带 "+commit" 后缀会被去掉。</summary>
     internal static string Display { get; } = Resolve();
 
-    /// <summary>形如 "Squad小帮手 v1.5.4"。</summary>
+    /// <summary>形如 "Squad小帮手 v1.5.5"。</summary>
     internal static string WindowTitle => $"Squad小帮手 v{Display}";
 
-    /// <summary>形如 "v1.5.4"。</summary>
+    /// <summary>形如 "v1.5.5"。</summary>
     internal static string ShortText => $"v{Display}";
 
     private static string Resolve()

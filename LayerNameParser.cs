@@ -40,15 +40,14 @@ internal static class LayerNameParser
         "Insurgency", "Frontline", "Armored", "Coop", "Training"
     };
 
-    // 页面内置的 27 张地图名（必须与 MapHost 的 main.js 完全一致），
+    // 页面内置的 26 张地图名（必须与 MapHost 的 main.js 完全一致），
     // 以及日志里出现过的资源前缀/地图目录名写法。
     // 例：Tallil 的日志目录是 Tallil_Outskirts，图层前缀却是 Tallil；
-    //     Narva 水淹版在页面上叫 Narva_f，日志里是 Narva_Flooded。
+    //     太平洋训练场在页面上叫 Pacific，日志里是 PacificProvingGrounds。
     private static readonly (string Page, string[] Prefixes)[] MapTable =
     [
         ("AlBasrah", ["AlBasrah", "Al_Basrah"]),
         ("Anvil", ["Anvil"]),
-        ("Belaya", ["Belaya_Pass", "BelayaPass", "Belaya"]),
         ("BlackCoast", ["BlackCoast", "Black_Coast"]),
         ("Chora", ["Chora"]),
         ("Fallujah", ["Fallujah"]),
@@ -66,7 +65,7 @@ internal static class LayerNameParser
         ("Mestia", ["Mestia"]),
         ("Mutaha", ["Mutaha"]),
         ("Narva", ["Narva"]),
-        ("Narva_f", ["Narva_Flooded", "NarvaFlooded", "Narva_f"]),
+        ("OskilRiver", ["OskilRiver", "Oskil_River", "Oskil"]),
         ("Pacific", ["PacificProvingGrounds", "Pacific"]),
         ("Sanxian", ["Sanxian_Islands", "Sanxian"]),
         ("Skorpo", ["Skorpo"]),
@@ -77,7 +76,7 @@ internal static class LayerNameParser
 
     private readonly record struct PrefixEntry(string Compact, string Page);
 
-    // 前缀索引：按紧凑长度倒序，保证“Narva_Flooded”优先于“Narva”。
+    // 前缀索引：按紧凑长度倒序，保证较长前缀（如 Narva 与其他同前缀项）优先匹配。
     private static readonly PrefixEntry[] PrefixIndex = BuildPrefixIndex();
 
     private static PrefixEntry[] BuildPrefixIndex()
@@ -162,7 +161,7 @@ internal static class LayerNameParser
 
     /// <summary>
     /// 用已知地图前缀匹配图层资源名的开头，返回被消费的 token 数。
-    /// 采用“紧凑字符串”比较，因此 Narva_Flooded 与 NarvaFlooded 都能命中同一条目。
+    /// 采用“紧凑字符串”比较，因此 Oskil_River 与 OskilRiver 都能命中同一条目。
     /// </summary>
     private static bool TryMatchPrefix(string[] layerTokens, out int consumed, out string mapName)
     {
@@ -287,7 +286,7 @@ internal static class LayerNameParser
     private static string[] SplitTokens(string value) =>
         value.Split('_', StringSplitOptions.RemoveEmptyEntries);
 
-    /// <summary>只保留字母与数字并转小写，用于跨写法比较（Narva_Flooded ≈ NarvaFlooded）。</summary>
+    /// <summary>只保留字母与数字并转小写，用于跨写法比较（Oskil_River ≈ OskilRiver）。</summary>
     private static string Compact(string value)
     {
         StringBuilder builder = new(value.Length);
