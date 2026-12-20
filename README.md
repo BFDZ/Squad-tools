@@ -12,6 +12,11 @@
 - 程序启动时会自动请求管理员权限（弹出 UAC 确认框属正常现象），以确保在加速器以管理员身份启动游戏时功能仍然有效
 - 程序启动后可最小化到托盘，快捷键在后台同样有效
 
+## 运行截图
+
+![](https://github.com/BFDZ/Squad-tools/blob/main/img/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE%202026-12-20%20195730.png?raw=true)
+![](https://github.com/BFDZ/Squad-tools/blob/main/img/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE%202026-12-20%20195828.png?raw=true)
+
 ## 功能与快捷键
 
 ### 1. 自动铲子（快捷键 F8）
